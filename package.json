@@ -27,32 +27,25 @@
 		"prepare": "husky"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.15",
-		"@sveltejs/adapter-cloudflare": "8.0.0",
-		"@sveltejs/kit": "3.0.0",
+		"@biomejs/biome": "2.6.2",
+		"@sveltejs/adapter-cloudflare": "8.0.1",
+		"@sveltejs/kit": "3.1.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
-		"@types/node": "^26.6.3",
+		"@types/node": "^26.6.5",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.6.0",
-		"prettier": "^3.9.9",
-		"svelte": "^5.57.1",
-		"svelte-check": "^4.7.6",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.7.7",
 		"tailwindcss": "^4.3.3",
 		"typescript": "6.0.3",
-		"vite": "8.3.2",
-		"wrangler": "^4.146.0",
-		"zod": "4.6.5"
+		"vite": "8.3.5",
+		"wrangler": "^4.152.0",
+		"zod": "4.6.7"
 	},
 	"lint-staged": {
-		"*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}": [
+		"*": [
 			"biome check --write --no-errors-on-unmatched"
-		],
-		"*.svelte": [
-			"biome check --write \"**/*.svelte\""
-		],
-		"*.{md,yml,yaml}": [
-			"prettier --write --log-level=warn \"**/*.{md,yml,yaml}\""
 		]
 	},
 	"engines": {
