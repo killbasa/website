@@ -71,7 +71,7 @@ export const getEvents = prerender(() => {
 		{
 			name: 'Pengy Party',
 			description:
-				'Birthday party celebration for <a class="anchor" target="_blank" href="https://x.com/Pengy_Time">Pengy</a> featuring many kaigai idol and VTuber performances.',
+				'Birthday party celebration for Pengy featuring many kaigai idol and VTuber performances.',
 			date: 'June 20th, 2026',
 			location: 'Miami, FL, USA',
 			image:
@@ -113,7 +113,8 @@ export const getEvents = prerender(() => {
 		},
 		{
 			name: 'Virtual Express',
-			description: '',
+			description:
+				'VTuber section at <a class="anchor" target="_blank" href="https://holidaymatsuri.com">Holiday Matsuri</a>.',
 			date: 'December 19th-21st, 2025',
 			location: 'Orlando, FL, USA',
 			image:
