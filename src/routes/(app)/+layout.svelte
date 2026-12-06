@@ -1,13 +1,17 @@
 <script lang="ts">
-	import Header from '#components/Header.svelte';
+	import type { ResolvedPathname } from '$app/types';
 	import type { LayoutProps } from './$types';
 	import { getEvents } from './events/events.remote';
-	import { getProjects } from './projects/projects.remote';
 
 	let { children }: LayoutProps = $props();
 
 	const events = await getEvents();
-	const projects = await getProjects();
+
+	const links: { label: string; href: ResolvedPathname }[] = [
+		{ label: 'Home', href: '/' },
+		{ label: 'Events', href: '/events' },
+		{ label: 'Oshi', href: '/oshi' },
+	];
 </script>
 
 <svelte:head>
@@ -21,14 +25,22 @@
 	{#each events as { image }, i (i)}
 		<link rel="preload" as="image" href={image} />
 	{/each}
-
-	{#each projects.images as image, i (i)}
-		<link rel="preload" as="image" href={image} />
-	{/each}
 </svelte:head>
 
 <div class="flex flex-col min-h-screen bg-primary text-primary">
-	<Header />
+	<header class="flex justify-center">
+		<nav class="">
+			<ul class="flex h-header">
+				{#each links as { href, label } (href)}
+					<li>
+						<a {href} class="flex items-center h-full px-4 hover:underline">
+							{label}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+	</header>
 
 	<main class="flex flex-col flex-1">
 		{@render children()}

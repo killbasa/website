@@ -1,11 +1,11 @@
 import { prerender } from '$app/server';
 
-export type EventList = {
+export type EventItem = {
 	name: string;
 	description: string;
 	date: string;
 	location: string;
-	image?: string;
+	image: string;
 	role: {
 		title: string;
 	};
@@ -17,10 +17,30 @@ export type EventList = {
 		name: string;
 		url: string;
 	}[];
-}[];
+};
 
 export const getEvents = prerender(() => {
-	const events: EventList = [
+	const events: EventItem[] = [
+		{
+			name: 'Into the Hyuniverse',
+			description: "Hyuni's Birthday & 5th anniversary live.",
+			date: 'January 2nd, 2027',
+			location: 'New York City, NY, USA',
+			image:
+				'https://imagedelivery.net/R3CuIrz6zPUOHovUJa7jXw/b331008f-afc7-4011-e812-e58b9b36a200/event',
+			role: {
+				title: 'AV Manager',
+			},
+			links: [
+				{
+					label: 'Announcement',
+					url: 'https://x.com/wsfrontieres/status/2111276077624471724',
+				},
+			],
+			performers: [
+				{ name: 'Hyunicat', url: 'https://hyuniart.carrd.co/' }, //
+			],
+		},
 		{
 			name: 'URL//IRL',
 			description:
@@ -44,7 +64,7 @@ export const getEvents = prerender(() => {
 				{ name: 'Nana Asteria', url: 'https://x.com/NanaAsteria' },
 				{ name: 'Nene Amano', url: 'https://x.com/NeneAmanoVTuber' },
 				{ name: 'Yurapico', url: 'https://x.com/yura_burstgirl' },
-				{ name: 'Rêvolie', url: 'https://x.com/revolieofficial' },
+				{ name: 'Rêvolie', url: 'https://linktr.ee/revolie.official' },
 				{ name: 'RØSEBYTE', url: 'https://x.com/_rosebyte' },
 			],
 		},
@@ -65,6 +85,7 @@ export const getEvents = prerender(() => {
 					url: 'https://x.com/wsfrontieres/status/2032612405784514643',
 				},
 			],
+			performers: [{ name: 'Pengy', url: 'https://pengy-time.carrd.co/' }],
 		},
 		{
 			name: 'Lost Signal',
@@ -75,7 +96,7 @@ export const getEvents = prerender(() => {
 			image:
 				'https://imagedelivery.net/R3CuIrz6zPUOHovUJa7jXw/8bfa4c39-6559-4a18-4510-49ce01c75a00/event',
 			role: {
-				title: 'Producer',
+				title: 'Director',
 			},
 			links: [
 				{
@@ -85,9 +106,9 @@ export const getEvents = prerender(() => {
 			],
 			performers: [
 				{ name: 'Raki Kazuki', url: 'https://x.com/RakiKazuki' },
-				{ name: 'Chikafuji Lisa', url: 'https://x.com/chikafujilisa' },
+				{ name: 'Chikafuji Lisa', url: 'https://chikafujilisa.com/' },
 				{ name: 'Tomoe Carmine', url: 'https://x.com/TomoeCarmine' },
-				{ name: 'Zephyrianna', url: 'https://x.com/zephyrianna' },
+				{ name: 'Zephyrianna', url: 'https://zephyrianna.carrd.co/' },
 			],
 		},
 		{
@@ -116,7 +137,7 @@ export const getEvents = prerender(() => {
 			image:
 				'https://imagedelivery.net/R3CuIrz6zPUOHovUJa7jXw/ea343f8c-5712-42fa-d5ae-d8dd3ec29f00/event',
 			role: {
-				title: 'Guest Presence',
+				title: 'Telepresence Operator',
 			},
 			links: [
 				{
@@ -138,7 +159,7 @@ export const getEvents = prerender(() => {
 			image:
 				'https://imagedelivery.net/R3CuIrz6zPUOHovUJa7jXw/f4125651-f08e-4691-b1ec-cee130d59300/event',
 			role: {
-				title: 'Producer',
+				title: 'Producer & AV Manager',
 			},
 			links: [
 				{

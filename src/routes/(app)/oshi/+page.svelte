@@ -6,8 +6,17 @@
 </script>
 
 <script lang="ts">
+	/** biome-ignore-all lint/suspicious/noControlCharactersInRegex: ansi color codes */
+
 	import { onMount, tick } from 'svelte';
 	import type { EventHandler } from 'svelte/elements';
+
+	const AnsiLightBlueRegex = /\x1b\[38;5;117m/g;
+	const AnsiGreenRegex = /\x1b\[38;5;120m/g;
+	const AnsiBrightRedRegex = /\x1b\[38;5;196m/g;
+	const AnsiBrightYellowRegex = /\x1b\[38;5;226m/g;
+	const AnsiBrightPurpleRegex = /\x1b\[38;5;129m/g;
+	const AnsiResetRegex = /\x1b\[0m/g;
 
 	const SpanRegex =
 		/<span style="(color: var\(\S+\);)">(https?:\/\/[^\s]+)<\/span>/g;
@@ -199,24 +208,18 @@
 		// https://talyian.github.io/ansicolors/
 		const coloredText = escapedText
 			// parse colors
-			// biome-ignore lint/suspicious/noControlCharactersInRegex: ansi color codes
-			.replace(/\x1b\[38;5;117m/g, '<span style="color: var(--light-blue);">')
-			// biome-ignore lint/suspicious/noControlCharactersInRegex: ansi color codes
-			.replace(/\x1b\[38;5;120m/g, '<span style="color: var(--green);">')
-			// biome-ignore lint/suspicious/noControlCharactersInRegex: ansi color codes
-			.replace(/\x1b\[38;5;196m/g, '<span style="color: var(--bright-red);">')
+			.replace(AnsiLightBlueRegex, '<span style="color: var(--light-blue);">')
+			.replace(AnsiGreenRegex, '<span style="color: var(--green);">')
+			.replace(AnsiBrightRedRegex, '<span style="color: var(--bright-red);">')
 			.replace(
-				// biome-ignore lint/suspicious/noControlCharactersInRegex: ansi color codes
-				/\x1b\[38;5;226m/g,
+				AnsiBrightYellowRegex,
 				'<span style="color: var(--bright-yellow);">',
 			)
 			.replace(
-				// biome-ignore lint/suspicious/noControlCharactersInRegex: ansi color codes
-				/\x1b\[38;5;129m/g,
+				AnsiBrightPurpleRegex,
 				'<span style="color: var(--bright-purple);">',
 			)
-			// biome-ignore lint/suspicious/noControlCharactersInRegex: ansi color codes
-			.replace(/\x1b\[0m/g, '</span>');
+			.replace(AnsiResetRegex, '</span>');
 
 		const textWithLinks = coloredText.replace(
 			SpanRegex,

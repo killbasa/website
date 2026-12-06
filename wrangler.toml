@@ -1,5 +1,4 @@
 name = "portfolio"
-main = ".svelte-kit/cloudflare/_worker.js"
 preview_urls = false
 workers_dev = false
 compatibility_date = "2025-11-08"
@@ -14,11 +13,8 @@ directory = ".svelte-kit/cloudflare"
 [observability]
 enabled = false
 
-[build]
-command = "yarn run build"
-
 [vars]
-NODE_VERSION = "26.8.2"
+NODE_VERSION = "26.13.1"
 
 [[routes]]
 pattern = "killbasa.com"

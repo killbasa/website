@@ -30,7 +30,7 @@
 	</div>
 
 	<Card>
-		<ul class="flex flex-col gap-4 list-none">
+		<ul class="flex flex-col gap-4 list-none text-start">
 			<li class="flex items-center gap-1">
 				<Email height={20} width={20} />
 				<span>
