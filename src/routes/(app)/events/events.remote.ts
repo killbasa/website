@@ -1,5 +1,10 @@
 import { prerender } from '$app/server';
 
+type PerformerItem = {
+	name: string;
+	url: string;
+};
+
 export type EventItem = {
 	name: string;
 	description: string;
@@ -13,11 +18,29 @@ export type EventItem = {
 		label: string;
 		url: string;
 	}[];
-	performers?: {
-		name: string;
-		url: string;
-	}[];
+	performers?: PerformerItem[];
 };
+
+const Performer = {
+	// VTuber
+	Triggerphish: { name: 'TRiGGERPHiSH', url: 'https://x.com/TRiGGERPH1SH' },
+	Ekkomori: { name: 'Ekkomori', url: 'https://x.com/ekkomorii' },
+	Nyaru: { name: 'Nyaruchuuu', url: 'https://x.com/nyaruchuuu' },
+	RakiKazuki: { name: 'Raki Kazuki', url: 'https://x.com/RakiKazuki' },
+	ChikafujiLisa: { name: 'Chikafuji Lisa', url: 'https://chikafujilisa.com/' },
+	TomoeCarmine: { name: 'Tomoe Carmine', url: 'https://x.com/TomoeCarmine' },
+	Zephyrianna: { name: 'Zephyrianna', url: 'https://zephyrianna.carrd.co/' },
+	Pengy: { name: 'Pengy', url: 'https://pengy-time.carrd.co/' },
+	Lazuli: { name: 'Lazuli', url: 'https://x.com/l4zufish' },
+	NanaAsteria: { name: 'Nana Asteria', url: 'https://x.com/NanaAsteria' },
+	NeneAmano: { name: 'Nene Amano', url: 'https://x.com/NeneAmanoVTuber' },
+	Hyunicat: { name: 'Hyunicat', url: 'https://hyuniart.carrd.co/' },
+
+	// Idol
+	Yurapico: { name: 'Yurapico', url: 'https://x.com/yura_burstgirl' },
+	Revolie: { name: 'Rêvolie', url: 'https://linktr.ee/revolie.official' },
+	Rosebyte: { name: 'RØSEBYTE', url: 'https://x.com/_rosebyte' },
+} satisfies Record<string, PerformerItem>;
 
 export const getEvents = prerender(() => {
 	const events: EventItem[] = [
@@ -38,7 +61,7 @@ export const getEvents = prerender(() => {
 				},
 			],
 			performers: [
-				{ name: 'Hyunicat', url: 'https://hyuniart.carrd.co/' }, //
+				Performer.Hyunicat, //
 			],
 		},
 		{
@@ -59,13 +82,13 @@ export const getEvents = prerender(() => {
 				},
 			],
 			performers: [
-				{ name: 'TRiGGERPHiSH', url: 'https://x.com/TRiGGERPH1SH' },
-				{ name: 'Lazuli', url: 'https://x.com/l4zufish' },
-				{ name: 'Nana Asteria', url: 'https://x.com/NanaAsteria' },
-				{ name: 'Nene Amano', url: 'https://x.com/NeneAmanoVTuber' },
-				{ name: 'Yurapico', url: 'https://x.com/yura_burstgirl' },
-				{ name: 'Rêvolie', url: 'https://linktr.ee/revolie.official' },
-				{ name: 'RØSEBYTE', url: 'https://x.com/_rosebyte' },
+				Performer.Triggerphish,
+				Performer.Lazuli,
+				Performer.NanaAsteria,
+				Performer.NeneAmano,
+				Performer.Yurapico,
+				Performer.Revolie,
+				Performer.Rosebyte,
 			],
 		},
 		{
@@ -85,7 +108,9 @@ export const getEvents = prerender(() => {
 					url: 'https://x.com/wsfrontieres/status/2032612405784514643',
 				},
 			],
-			performers: [{ name: 'Pengy', url: 'https://pengy-time.carrd.co/' }],
+			performers: [
+				Performer.Pengy, //
+			],
 		},
 		{
 			name: 'Lost Signal',
@@ -105,10 +130,10 @@ export const getEvents = prerender(() => {
 				},
 			],
 			performers: [
-				{ name: 'Raki Kazuki', url: 'https://x.com/RakiKazuki' },
-				{ name: 'Chikafuji Lisa', url: 'https://chikafujilisa.com/' },
-				{ name: 'Tomoe Carmine', url: 'https://x.com/TomoeCarmine' },
-				{ name: 'Zephyrianna', url: 'https://zephyrianna.carrd.co/' },
+				Performer.RakiKazuki,
+				Performer.ChikafujiLisa,
+				Performer.TomoeCarmine,
+				Performer.Zephyrianna,
 			],
 		},
 		{
@@ -169,10 +194,10 @@ export const getEvents = prerender(() => {
 				},
 			],
 			performers: [
-				{ name: 'TRiGGERPHiSH', url: 'https://x.com/TRiGGERPH1SH' },
-				{ name: 'Ekkomori', url: 'https://x.com/ekkomorii' },
-				{ name: 'Nyaruchuuu', url: 'https://x.com/nyaruchuuu' },
-				{ name: 'Raki Kazuki', url: 'https://x.com/RakiKazuki' },
+				Performer.Triggerphish,
+				Performer.Ekkomori,
+				Performer.Nyaru,
+				Performer.RakiKazuki,
 			],
 		},
 	];
