@@ -22,15 +22,13 @@
 		<h1>Shane / KB</h1>
 	</header>
 
-	<div>
-		<p>
-			Hello! I'm Shane, a Software Engineer that occasionally helps run VTuber
-			events.
-		</p>
-	</div>
+	<p>
+		Hello! I'm Shane, a Software Engineer that occasionally helps run VTuber
+		events.
+	</p>
 
 	<Card>
-		<ul class="flex flex-col gap-4 list-none text-start">
+		<ul class="flex flex-col gap-4 text-start">
 			<li class="flex items-center gap-1">
 				<Email height={20} width={20} />
 				<span>
@@ -46,21 +44,21 @@
 			</li>
 			<li class="flex items-center gap-1">
 				<Twitter height={20} width={20} />
-				<span
-					>Twitter:
+				<span>
+					Twitter:
 					<a class="anchor" href="https://twitter.com/Killbasa1" target="_blank"
 						>@killbasa1</a
-					></span
-				>
+					>
+				</span>
 			</li>
 			<li class="flex items-center gap-1">
 				<GitHub height={20} width={20} />
-				<span
-					>GitHub:
+				<span>
+					GitHub:
 					<a class="anchor" href="https://github.com/killbasa" target="_blank"
 						>killbasa</a
-					></span
-				>
+					>
+				</span>
 			</li>
 		</ul>
 	</Card>

@@ -1,10 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { SvelteDate } from 'svelte/reactivity';
-	import { page } from '$app/state';
-
-	const bgColor = page.url.searchParams.get('bg') ?? 'transparent';
-	const textColor = page.url.searchParams.get('text') ?? 'black';
+	import TimeDisplay from '#components/TimeDisplay.svelte';
 
 	const time = new SvelteDate();
 
@@ -27,45 +24,6 @@
 			cancelAnimationFrame(frame);
 		};
 	});
-
-	const fmtDigit = (t: number, pos: number): string =>
-		t.toString().padStart(2, '0')[pos];
 </script>
 
-<section
-	class="flex items-center justify-center min-h-dvh"
-	style="background-color: {bgColor}; color: {textColor}"
->
-	<time>
-		<span>{fmtDigit(hour, 0)}</span>
-		<span>{fmtDigit(hour, 1)}</span>
-		<span>:</span>
-		<span>{fmtDigit(minute, 0)}</span>
-		<span>{fmtDigit(minute, 1)}</span>
-		<span>:</span>
-		<span>{fmtDigit(second, 0)}</span>
-		<span>{fmtDigit(second, 1)}</span>
-		<span>:</span>
-		<span>{fmtDigit(centisecond, 0)}</span>
-		<span>{fmtDigit(centisecond, 1)}</span>
-	</time>
-</section>
-
-<style lang="postcss">
-	@reference "#src/app.css";
-
-	time {
-		display: flex;
-		font-size: clamp(2.25rem, 16vw, 10rem);
-		line-height: 1;
-		font-variant-numeric: tabular-nums;
-
-		span {
-			display: inline-block;
-
-			&:nth-child(3n) {
-				padding-inline: 0.25rem;
-			}
-		}
-	}
-</style>
+<TimeDisplay units={[hour, minute, second, centisecond]} />

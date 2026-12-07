@@ -4,4 +4,4 @@ Icon source: https://remixicon.com/
 
 ## Node version
 
-Node version should match the envrionment variable set in the Cloudpage pages settings.
+The Node version in `mise.toml` should match `NODE_VERSION` in `wrangler.toml`.

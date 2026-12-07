@@ -22,14 +22,14 @@
 		href="/images/ProfilePicture.webp"
 	/>
 
-	{#each events as { image }, i (i)}
+	{#each events as { image } (image)}
 		<link rel="preload" as="image" href={image} />
 	{/each}
 </svelte:head>
 
 <div class="flex flex-col min-h-screen bg-primary text-primary">
 	<header class="flex justify-center">
-		<nav class="">
+		<nav>
 			<ul class="flex h-header">
 				{#each links as { href, label } (href)}
 					<li>

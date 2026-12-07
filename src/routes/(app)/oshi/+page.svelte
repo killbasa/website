@@ -34,6 +34,11 @@
 		'\n',
 	];
 
+	const CurlCommands = new Map([
+		['curl oshi.killbasa.com', 'https://oshi.killbasa.com'],
+		['curl oshi.killbasa.com/list', 'https://oshi.killbasa.com/list'],
+	]);
+
 	const prefix = 'kb@127.0.0.1 ~ $';
 
 	const history: string[] = ['help'];
@@ -89,18 +94,11 @@
 	};
 
 	const runCommand = async (command: string): Promise<void> => {
-		if (command === 'curl oshi.killbasa.com') {
-			loading = true;
-			const result = await makeRequest('https://oshi.killbasa.com');
-			loading = false;
+		const url = CurlCommands.get(command);
 
-			addLine({
-				input: command,
-				result,
-			});
-		} else if (command === 'curl oshi.killbasa.com/list') {
+		if (url) {
 			loading = true;
-			const result = await makeRequest('https://oshi.killbasa.com/list');
+			const result = await makeRequest(url);
 			loading = false;
 
 			addLine({
@@ -131,7 +129,7 @@
 			});
 		}
 
-		if (command.trim() !== '') {
+		if (command !== '') {
 			history.push(command);
 		}
 	};

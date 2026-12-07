@@ -22,8 +22,8 @@
 	<title>Events | KB</title>
 </svelte:head>
 
-<section class="flex flex-col gap-4 mx-auto max-w-4xl py-4 p-2 lg:p-8">
-	<ul class="flex flex-col gap-4 list-none">
+<section class="flex flex-col gap-4 mx-auto max-w-4xl px-2 py-4 lg:p-8">
+	<ul class="flex flex-col gap-4">
 		{#each events as event (event.name)}
 			{const hasPerformers = $derived(
 				event.performers && event.performers.length > 0,
@@ -67,7 +67,7 @@
 									{#if event.links.length > 0}
 										<dt class="opacity-70">Links</dt>
 										<dd>
-											<ul class="flex flex-wrap gap-x-4 gap-y-1 list-none">
+											<ul class="flex flex-wrap gap-x-4 gap-y-1">
 												{#each event.links as link (link.url)}
 													<li>
 														<a
@@ -86,7 +86,7 @@
 									{#if hasPerformers}
 										<dt class="opacity-70">Performers</dt>
 										<dd>
-											<ul class="flex flex-wrap gap-x-4 gap-y-1 list-none">
+											<ul class="flex flex-wrap gap-x-4 gap-y-1">
 												{#each event.performers as performer (performer.name)}
 													<li>
 														<a

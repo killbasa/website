@@ -12,7 +12,6 @@
 	"homepage": "https://github.com/killbasa/website",
 	"imports": {
 		"#components/*": "./src/components/*",
-		"#lib/*": "./src/lib/*",
 		"#src/*": "./src/*"
 	},
 	"scripts": {
@@ -20,16 +19,16 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"sync": "svelte-kit sync",
-		"check": "npm run sync && svelte-check --tsconfig ./tsconfig.json",
+		"check": "yarn run sync && svelte-check --tsconfig ./tsconfig.json",
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
-		"ci": "npm run check && npm run lint && npm run build",
+		"ci": "yarn run check && yarn run lint && yarn run build",
 		"prepare": "husky"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
-		"@sveltejs/adapter-cloudflare": "9.0.1",
-		"@sveltejs/kit": "3.5.0",
+		"@sveltejs/adapter-cloudflare": "9.1.0",
+		"@sveltejs/kit": "3.5.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.11",
@@ -40,7 +39,7 @@
 		"tailwindcss": "^4.3.5",
 		"typescript": "6.0.3",
 		"vite": "8.4.1",
-		"wrangler": "^4.171.0"
+		"wrangler": "^4.171.1"
 	},
 	"lint-staged": {
 		"*": [
