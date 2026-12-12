@@ -27,7 +27,7 @@
 	{/each}
 </svelte:head>
 
-<div class="flex flex-col min-h-screen bg-primary text-primary">
+<div class="app flex flex-col min-h-screen bg-primary text-primary">
 	<header class="flex justify-center">
 		<nav>
 			<ul class="flex h-header">
@@ -46,3 +46,10 @@
 		{@render children()}
 	</main>
 </div>
+
+<style>
+	/* fix overscroll bg */
+	:global(html:has(.app)) {
+		background-color: var(--background);
+	}
+</style>
