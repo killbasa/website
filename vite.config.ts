@@ -9,7 +9,7 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit({
 			preprocess: vitePreprocess(),
-			adapter: adapter(),
+			adapter: adapter({ worker: false }),
 			compilerOptions: {
 				modernAst: true,
 				runes: true,

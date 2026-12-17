@@ -35,11 +35,11 @@
 		"cf": "1.1.0",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0",
-		"svelte": "^5.61.0",
-		"svelte-check": "^4.8.0",
+		"svelte": "^5.61.1",
+		"svelte-check": "^4.8.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "6.0.3",
-		"vite": "8.4.3"
+		"vite": "8.4.4"
 	},
 	"lint-staged": {
 		"*": [
